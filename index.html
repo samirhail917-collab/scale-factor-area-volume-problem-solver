@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale Factor Area and Volume Problem Solver</title>
+<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4effb;color:#24163d;line-height:1.55}main{max-width:860px;margin:auto;padding:28px 18px 48px}.card{background:#fff;border:1px solid #ddd0f2;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 18px #0001}h1{font-size:2.15rem;line-height:1.1}.formula{font-size:1.18rem;font-weight:700;background:#eadffc;padding:14px;border-radius:12px}label{display:block;font-weight:650;margin:14px 0 5px}input,select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b7a3d9;border-radius:9px;font-size:1rem}button{background:#6d28b8;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:18px}#out{white-space:pre-wrap;background:#faf7ff;border-left:5px solid #6d28b8;padding:16px;border-radius:10px;margin-top:18px;min-height:80px}details{margin:10px 0}footer{font-size:.92rem;color:#55466e}</style></head>
+<body><main><h1>Scale Factor Area and Volume Problem Solver</h1>
+<p>For similar shapes, lengths scale by k, areas by k² and volumes by k³. Working backwards means square-rooting an area ratio and cube-rooting a volume ratio.</p>
+<div class="card"><p class="formula">area factor = k² &nbsp;|&nbsp; volume factor = k³ &nbsp;|&nbsp; k = √(area ratio) = ∛(volume ratio)</p>
+<label for="mode">What do you know?</label><select id="mode"><option value="k">Length scale factor k</option><option value="area">Area ratio (new ÷ original)</option><option value="volume">Volume ratio (new ÷ original)</option></select>
+<label for="value">Value of k, area ratio or volume ratio</label><input id="value" type="number" step="any" value="3">
+<label for="origArea">Original area (cm², optional for scaling)</label><input id="origArea" type="number" step="any" value="20">
+<label for="origVol">Original volume (cm³, optional for scaling)</label><input id="origVol" type="number" step="any" value="50">
+<button onclick="solve()">Solve with worked steps</button><div id="out" aria-live="polite">Choose what you know, then solve.</div></div>
+<div class="card"><h2>Why the powers?</h2><p>Area multiplies two lengths, so each contributes a factor of k: k × k = k². Volume multiplies three lengths: k³.</p>
+<h2>Common mistakes</h2><ul><li>Multiplying area by k instead of k².</li><li>Dividing an area ratio by 2 instead of square-rooting it to get k.</li><li>Using the ratio original ÷ new when the question asks new ÷ original.</li></ul>
+<h2>Practice</h2>
+<details><summary>1. Lengths scale by 4. By what factor does area scale?</summary><p>4² = 16.</p></details>
+<details><summary>2. Volumes are in the ratio 1 : 27. Find k.</summary><p>k = ∛27 = 3.</p></details>
+<details><summary>3. A model has area 30 cm² and k = 2 to the real object. Real area?</summary><p>30 × 2² = 120 cm².</p></details></div>
+<footer><p>Original single-file study tool by samirhail917-collab, released under the MIT licence. Design feedback is credited in the README; please report unclear steps or errors through this repository's Issues page.</p></footer></main>
+<script>const $=id=>document.getElementById(id);const fmt=x=>Number(x.toFixed(4)).toString();
+function solve(){const mode=$('mode').value,v=parseFloat($('value').value),a=parseFloat($('origArea').value),vol=parseFloat($('origVol').value);
+if(!(v>0)){$('out').textContent='Enter a positive value.';return;}
+let k,first;
+if(mode==='k'){k=v;first=`Length scale factor k = ${fmt(k)}.`;}
+else if(mode==='area'){k=Math.sqrt(v);first=`Area ratio = ${fmt(v)}, so k = √${fmt(v)} = ${fmt(k)}.`;}
+else{k=Math.cbrt(v);first=`Volume ratio = ${fmt(v)}, so k = ∛${fmt(v)} = ${fmt(k)}.`;}
+let lines=[first,`Step 1: area factor = k² = ${fmt(k)}² = ${fmt(k*k)}.`,`Step 2: volume factor = k³ = ${fmt(k)}³ = ${fmt(k*k*k)}.`];
+if(a>0)lines.push(`Scaled area = ${fmt(a)} × ${fmt(k*k)} = ${fmt(a*k*k)} cm².`);
+if(vol>0)lines.push(`Scaled volume = ${fmt(vol)} × ${fmt(k*k*k)} = ${fmt(vol*k*k*k)} cm³.`);
+lines.push(`Check: √${fmt(k*k)} = ${fmt(Math.sqrt(k*k))} and ∛${fmt(k*k*k)} = ${fmt(Math.cbrt(k*k*k))}, both back to k.`);
+$('out').textContent=lines.join('\n');}
+</script></body></html>
